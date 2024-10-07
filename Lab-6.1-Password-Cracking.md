@@ -7,6 +7,14 @@
 **The format of the shadow file, with emphasis on username, algorithm, salt and hash.**  
 
 ![](https://www.cyberciti.biz/faqs/uploaded_images/shadow-file-718705.png)
+* 1 is Username
+* 2 is password
+* 3 is last password change
+* 4 is minimum
+* 5 is maximum
+* 6 is warn
+* 7 in inactive
+* 8 is expired
 
 **The use of unshadow**
 
