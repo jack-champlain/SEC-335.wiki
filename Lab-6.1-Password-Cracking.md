@@ -13,21 +13,27 @@
 * 4 is minimum
 * 5 is maximum
 * 6 is warn
-* 7 in inactive
-* 8 is expired
 
 **The use of unshadow**
 
-
+* ran, sudo unshadow etc_password.txt etc_shadow.txt > unshadowed.txt
+* this combines the etc/password and etc/shadow files into one file that JTR can run against
 
 **Cracking with john**
 
-
+* ran, john --wordlist=johnwordlist.txt unshadowed.txt
+* this runs the possible passwords of unshadowed.txt against a wordlist I created, johnwordlist.txt
 
 **Cracking with hashcat**
 
-
+* ran, hashcat -m 1800 -a 0 -o cracked.txt unshadowed.txt johnwordlist.txt
+* runs hashcat with possible passwords in johnwordlist.txt and runs it against unshadowed.txt and outputs it in cracked.txt
 
 **Make sure to understand how the algorithm within the shadow file relates with the flags you may need to pass to the program. Find a good reference that relates the code in the shadow file ($6$ or other) to the algorithm. Link to that.**
 
+https://www.cyberciti.biz/faq/understanding-etcshadow-file/
+
+**Reflection**
+
+I forgot to specify a wordlist when running the JTR command so it was running a wordlist with a whole bunch of possible words. Overall I am learning a lot more about password crackers and wordlists, and I think I am pretty well understanding what we are learning and how to use them
 
